@@ -63,8 +63,9 @@ public class UUID implements Comparable<UUID> {
             return new UUID(0, 0);
         }
         if (s.isBlank()) {
-            String excMsg = "Not a valid UUID";
-            throw new NumberFormatException(excMsg);
+            return new UUID(-1, -1);
+//            String excMsg = "Not a valid UUID";
+//            throw new NumberFormatException(excMsg);
         }
         String preprocessed = s.toUpperCase();
         Matcher matcher = REGULAR_EXPRESSION.matcher(preprocessed);
