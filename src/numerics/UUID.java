@@ -60,12 +60,12 @@ public class UUID implements Comparable<UUID> {
      */
     public static UUID parse(String s) {
         if (s == null) {
-            return new UUID(0, 0);
+            String excMsg = "Null String is not valid";
+            throw new NullPointerException(excMsg);
         }
         if (s.isBlank()) {
-            return new UUID(-1, -1);
-//            String excMsg = "Not a valid UUID";
-//            throw new NumberFormatException(excMsg);
+            String excMsg = "Not a valid UUID";
+            throw new NumberFormatException(excMsg);
         }
         String preprocessed = s.toUpperCase();
         Matcher matcher = REGULAR_EXPRESSION.matcher(preprocessed);
