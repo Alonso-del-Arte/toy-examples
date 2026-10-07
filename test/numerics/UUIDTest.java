@@ -179,6 +179,7 @@ class UUIDTest {
     void testParseRejectsNullString() {
         String message = "Null String should cause an exception";
         Throwable t = assertThrows(NullPointerException.class, () -> {
+            @SuppressWarnings("DataFlowIssue")
             UUID badResult = UUID.parse(null);
             System.out.println(message + ", not give result " + badResult);
         }, message);
