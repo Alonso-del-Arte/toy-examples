@@ -59,9 +59,6 @@ public class UUID implements Comparable<UUID> {
      * hexadecimal digits.
      */
     public static UUID parse(String s) {
-        if (s == null) {
-            throw new NullPointerException("Null String is not valid");
-        }
         if (s.isBlank()) {
             String excMsg = "Not a valid UUID";
             throw new NumberFormatException(excMsg);
