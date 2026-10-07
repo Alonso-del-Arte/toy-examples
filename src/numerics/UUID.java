@@ -60,7 +60,7 @@ public class UUID implements Comparable<UUID> {
      */
     public static UUID parse(String s) {
         if (s.isBlank()) {
-            String excMsg = "Not a valid UUID";
+            String excMsg = "Blank String is not a valid UUID";
             throw new NumberFormatException(excMsg);
         }
         String preprocessed = s.toUpperCase();
