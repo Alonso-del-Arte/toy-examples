@@ -271,7 +271,7 @@ class UUIDTest {
     }
 
     private static String cobbleTogetherInvalidUUID() {
-        String propStr = "";
+        String propStr;
         do {
             propStr = alphanumeric(8) + "-" + alphanumeric(4) + "-"
                     + alphanumeric(4) + "-" + alphanumeric(4) + "-"
