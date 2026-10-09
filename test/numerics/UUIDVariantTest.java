@@ -26,7 +26,7 @@ class UUIDVariantTest {
     private static final Random RANDOM = new Random(DCE_VARIANT_MASK
             & System.currentTimeMillis());
 
-    private static long chooseVersion4BitOrVersion7Bits() {
+    static long chooseVersion4BitOrVersion7Bits() {
         long randomBits = RANDOM.nextLong()
                 & UUIDType.Constants.ALL_BUT_VERSION_BITS_MASK;
         int versionBits = (RANDOM.nextBoolean())
