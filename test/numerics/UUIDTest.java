@@ -297,4 +297,16 @@ class UUIDTest {
         System.out.println("\"" + excMsg + "\"");
     }
 
+    @Test
+    void testCompareToSameHighBits() {
+        fail("WRITE THIS TEST");
+        fail("BE SURE TO USE compareUnsigned()");
+    }
+
+    // TODO: Test compareTo same low bits
+    // Be sure to use compareUnsigned()
+
+    // TODO: Write main compareTo() test
+    // Be sure to use compareUnsigned()
+
 }
