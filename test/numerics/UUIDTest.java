@@ -1,7 +1,10 @@
 package numerics;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import static org.example.NullProvider.provideNull;
@@ -299,8 +302,20 @@ class UUIDTest {
 
     @Test
     void testCompareToSameHighBits() {
-        fail("WRITE THIS TEST");
-        fail("BE SURE TO USE compareUnsigned()");
+        long highBits = UUIDVariantTest.chooseVersion4BitOrVersion7Bits();
+        long mask = ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
+        int initialCapacity = 16;
+        List<UUID> expected = new ArrayList<>(initialCapacity);
+        for (long i = 0; i < initialCapacity; i++) {
+            long low60Bits = nextLong() & mask;
+            long lowBits = (i << 60) + low60Bits;
+            UUID uuid = new UUID(highBits, lowBits);
+            expected.add(uuid);
+        }
+        List<UUID> actual = new ArrayList<>(expected);
+        Collections.shuffle(actual);
+        Collections.sort(actual);
+        assertEquals(expected, actual);
     }
 
     // TODO: Test compareTo same low bits
