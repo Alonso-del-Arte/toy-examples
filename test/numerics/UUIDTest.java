@@ -11,6 +11,7 @@ import static org.example.NullProvider.provideNull;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import randomness.ExtendedRandom;
 
 import static randomness.ExtendedRandom.alphanumeric;
 import static randomness.ExtendedRandom.nextInt;
@@ -318,8 +319,23 @@ class UUIDTest {
         assertEquals(expected, actual);
     }
 
-    // TODO: Test compareTo same low bits
-    // Be sure to use compareUnsigned()
+    @Test
+    void testCompareToSameLowBits() {
+        long lowBits = ExtendedRandom.nextLong();
+        long mask = ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
+        int initialCapacity = 16;
+        List<UUID> expected = new ArrayList<>(initialCapacity);
+        for (long i = 0; i < initialCapacity; i++) {
+            long some60Bits = nextLong() & mask;
+            long highBits = (i << 60) + some60Bits;
+            UUID uuid = new UUID(highBits, lowBits);
+            expected.add(uuid);
+        }
+        List<UUID> actual = new ArrayList<>(expected);
+        Collections.shuffle(actual);
+        Collections.sort(actual);
+        assertEquals(expected, actual);
+    }
 
     // TODO: Write main compareTo() test
     // Be sure to use compareUnsigned()
