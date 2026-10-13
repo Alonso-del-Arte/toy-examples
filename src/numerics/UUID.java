@@ -81,7 +81,10 @@ public class UUID implements Comparable<UUID> {
     // TODO: Write tests for this
     @Override
     public int compareTo(UUID other) {
-        return Long.compareUnsigned(this.low, other.low);
+        if (this.high == other.high) {
+            return Long.compareUnsigned(this.low, other.low);
+        }
+        return Long.compareUnsigned(this.high, other.high);
     }
 
     /**
