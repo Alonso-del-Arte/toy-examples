@@ -149,6 +149,9 @@ public class UUID implements Comparable<UUID> {
      * A text representation of the UUID using dashes, and uppercase letters for
      * the hexadecimal digits A, B, C, D, E and F. If lowercase letters are
      * needed for those digits, just call {@code toLowerCase()} on the result.
+     * This is the opposite of {@code toString()} on {@code java.util.UUID}
+     * instances, which return lowercase letters for the hexadecimal digits A to
+     * F.
      * @return A {@code String}. For example,
      * "ABD70BBB-62B6-4C7D-2E35-8F8FEAB646BD". If necessary, use {@code
      * toLowerCase()} to obtain "abd70bbb-62b6-4c7d-2e35-8f8feab646bd".
