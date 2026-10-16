@@ -24,6 +24,9 @@ class UUIDTest {
     public static final String UUID_REG_EXP
             = "[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}";
 
+    private static final long MASK_FOR_ITERATING =
+            ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
+
     @Test
     void testRegularExpressionConstant() {
         assertEquals(UUID_REG_EXP, UUID.REGULAR_EXPRESSION.toString());
@@ -304,11 +307,10 @@ class UUIDTest {
     @Test
     void testCompareToSameHighBits() {
         long highBits = UUIDVariantTest.chooseVersion4BitOrVersion7Bits();
-        long mask = ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
         int initialCapacity = 16;
         List<UUID> expected = new ArrayList<>(initialCapacity);
         for (long i = 0; i < initialCapacity; i++) {
-            long low60Bits = nextLong() & mask;
+            long low60Bits = nextLong() & MASK_FOR_ITERATING;
             long lowBits = (i << 60) + low60Bits;
             UUID uuid = new UUID(highBits, lowBits);
             expected.add(uuid);
@@ -326,7 +328,7 @@ class UUIDTest {
         int initialCapacity = 16;
         List<UUID> expected = new ArrayList<>(initialCapacity);
         for (long i = 0; i < initialCapacity; i++) {
-            long some60Bits = nextLong() & mask;
+            long some60Bits = nextLong() & MASK_FOR_ITERATING;
             long highBits = (i << 60) + some60Bits;
             UUID uuid = new UUID(highBits, lowBits);
             expected.add(uuid);
@@ -342,9 +344,8 @@ class UUIDTest {
         System.out.println("compareTo");
         int initialCapacity = 32;
         List<UUID> expected = new ArrayList<>(initialCapacity);
-        long mask = ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
         for (long i = 0; i < 16; i++) {
-            long some60Bits = nextLong() & mask;
+            long some60Bits = nextLong() & MASK_FOR_ITERATING;
             long highBits = (i << 60) + some60Bits;
             long lowBits = nextLong() & Long.MAX_VALUE;
             expected.add(new UUID(highBits, lowBits));
