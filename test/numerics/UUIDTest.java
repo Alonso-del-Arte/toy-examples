@@ -324,7 +324,6 @@ class UUIDTest {
     @Test
     void testCompareToSameLowBits() {
         long lowBits = ExtendedRandom.nextLong();
-        long mask = ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
         int initialCapacity = 16;
         List<UUID> expected = new ArrayList<>(initialCapacity);
         for (long i = 0; i < initialCapacity; i++) {
