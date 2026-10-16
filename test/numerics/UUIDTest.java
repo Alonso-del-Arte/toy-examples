@@ -21,7 +21,7 @@ import static textops.TextCalculator.padLeft;
 
 class UUIDTest {
 
-    public static final String UUID_REG_EXP
+    private static final String UUID_REG_EXP
             = "[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}";
 
     private static final long MASK_FOR_ITERATING =
