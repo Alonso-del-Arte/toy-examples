@@ -363,6 +363,7 @@ class UUIDTest {
         String message = "Comparing " + instance
                 + " to null should cause exception";
         Throwable t = assertThrows(NullPointerException.class, () -> {
+            @SuppressWarnings("DataFlowIssue")
             int result = instance.compareTo(null);
             System.out.println(message + ", not given result " + result);
         }, message);
