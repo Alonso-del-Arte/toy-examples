@@ -81,7 +81,8 @@ public class UUID implements Comparable<UUID> {
     @Override
     public int compareTo(UUID other) {
         if (other == null) {
-            return -1;
+            String excMsg = "Can't compare " + this + " to null";
+            throw new NullPointerException(excMsg);
         }
         if (this.high == other.high) {
             return Long.compareUnsigned(this.low, other.low);
