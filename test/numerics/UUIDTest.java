@@ -337,7 +337,26 @@ class UUIDTest {
         assertEquals(expected, actual);
     }
 
-    // TODO: Write main compareTo() test
-    // Be sure to use compareUnsigned()
+    @Test
+    void testCompareTo() {
+        System.out.println("compareTo");
+        int initialCapacity = 32;
+        List<UUID> expected = new ArrayList<>(initialCapacity);
+        long mask = ~UUIDVariant.Constants.HIGH_FOUR_BITS_MASK;
+        for (long i = 0; i < 16; i++) {
+            long some60Bits = nextLong() & mask;
+            long highBits = (i << 60) + some60Bits;
+            long lowBits = nextLong() & Long.MAX_VALUE;
+            expected.add(new UUID(highBits, lowBits));
+            lowBits |= Long.MIN_VALUE;
+            expected.add(new UUID(highBits, lowBits));
+        }
+        List<UUID> actual = new ArrayList<>(expected);
+        Collections.shuffle(actual);
+        Collections.sort(actual);
+        assertEquals(expected, actual);
+    }
+
+    // TODO: Test compareTo() rejects null other UUID
 
 }
