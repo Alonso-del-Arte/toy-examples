@@ -84,10 +84,10 @@ public class UUID implements Comparable<UUID> {
         if (other == null) {
             return -1;
         }
-        if (this.high == other.high) {
-            return Long.compareUnsigned(this.low, other.low);
+        if (this.low == other.low) {
+            return Long.compareUnsigned(this.high, other.high);
         }
-        return Long.compareUnsigned(this.high, other.high);
+        return Long.compareUnsigned(this.low, other.low);
     }
 
     /**
