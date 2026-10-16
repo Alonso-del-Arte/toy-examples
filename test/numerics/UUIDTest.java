@@ -357,6 +357,19 @@ class UUIDTest {
         assertEquals(expected, actual);
     }
 
-    // TODO: Test compareTo() rejects null other UUID
+    @Test
+    void testCompareToRejectsNullOtherUUID() {
+        UUID instance = new UUID(nextLong(), nextLong());
+        String message = "Comparing " + instance
+                + " to null should cause exception";
+        Throwable t = assertThrows(NullPointerException.class, () -> {
+            int result = instance.compareTo(null);
+            System.out.println(message + ", not given result " + result);
+        }, message);
+        String excMsg = t.getMessage();
+        assert excMsg != null : "Exception message should not be null";
+        assert !excMsg.isBlank() : "Exception message should not be null";
+        System.out.println("\"" + excMsg + "\"");
+    }
 
 }
