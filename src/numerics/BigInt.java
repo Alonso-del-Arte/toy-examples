@@ -6,6 +6,10 @@ public class BigInt implements Comparable<BigInt> {
 
     // TODO: Write tests for this
     public static BigInt parse(String s) {
+        if (s == null) {
+            String excMsg = "String should not be null";
+            throw new NullPointerException(excMsg);
+        }
         long[] array = {0L, -1L};
         return new BigInt(array);
     }
