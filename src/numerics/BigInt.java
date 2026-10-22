@@ -1,6 +1,6 @@
 package numerics;
 
-public class BigInt {
+public class BigInt implements Comparable<BigInt> {
 
     private final long[] partials;
 
@@ -20,6 +20,11 @@ public class BigInt {
     public static BigInt valueOf(long num) {
         long[] array = {0L, -1L, 0L};
         return new BigInt(array);
+    }
+
+    // TODO: Write tests for this
+    public int compareTo(BigInt other) {
+        return 0;
     }
 
     private BigInt(long[] bitGroups) {
