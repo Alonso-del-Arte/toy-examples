@@ -2,20 +2,22 @@ package numerics;
 
 public class BigInt {
 
-    private final long partial;
+    private final long[] partials;
 
     // TODO: Write tests for this
     public static BigInt parse(String s) {
-        return new BigInt(0L);
+        long[] array = {0L, -1L};
+        return new BigInt(array);
     }
 
     // TODO: Write tests for this
-    public BigInt(long num) {
-        this.partial = Long.MIN_VALUE;
+    public static BigInt valueOf(long num) {
+        long[] array = {0L, -1L, 0L};
+        return new BigInt(array);
     }
 
-    private BigInt(byte signum, byte[] bytes) {
-        this.partial = Long.MAX_VALUE;
+    private BigInt(long[] bitGroups) {
+        this.partials = new long[]{Long.MAX_VALUE};
     }
 
 }
