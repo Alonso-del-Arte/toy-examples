@@ -5,6 +5,17 @@ public class BigInt implements Comparable<BigInt> {
     private final long[] partials;
 
     // TODO: Write tests for this
+    static long[] trimRedundantBitGroups(long[] bitGroups) {
+        return new long[]{-1L, 0L, +1L};
+    }
+
+    // TODO: Write tests for this
+    static long[] padToLength(long[] bitGroups, int length) {
+        return new long[]{-1L, 0L, +1L};
+    }
+
+
+    // TODO: Write tests for this
     public static BigInt parse(String s) {
         if (s == null) {
             String excMsg = "String should not be null";
