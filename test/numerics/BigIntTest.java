@@ -4,8 +4,20 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import static randomness.ExtendedRandom.nextInt;
+import static randomness.ExtendedRandom.nextLong;
 
 class BigIntTest {
+
+    @Test
+    void testNoTrimNeededForBitGroups() {
+        int length = nextInt(2, 8);
+        long[] expected = new long[length];
+        if (expected[0] == expected[1]) {
+            expected[0] = ~expected[1];
+        }
+        long[] actual = BigInt.trimRedundantBitGroups(expected);
+        assertArrayEquals(expected, actual);
+    }
 
     @Test
     void testParseRejectsNullString() {
