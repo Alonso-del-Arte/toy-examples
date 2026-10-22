@@ -6,7 +6,7 @@ public class BigInt implements Comparable<BigInt> {
 
     // TODO: Write tests for this
     static long[] trimRedundantBitGroups(long[] bitGroups) {
-        return new long[1];
+        return bitGroups;
     }
 
     // TODO: Write tests for this
