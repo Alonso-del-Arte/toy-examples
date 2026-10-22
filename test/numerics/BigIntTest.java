@@ -12,6 +12,9 @@ class BigIntTest {
     void testNoTrimNeededForBitGroups() {
         int length = nextInt(2, 8);
         long[] expected = new long[length];
+        for (int i = 0; i < length; i++) {
+            expected[i] = nextLong();
+        }
         if (expected[0] == expected[1]) {
             expected[0] = ~expected[1];
         }
