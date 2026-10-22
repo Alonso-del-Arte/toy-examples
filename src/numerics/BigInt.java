@@ -27,7 +27,7 @@ public class BigInt implements Comparable<BigInt> {
         return 0;
     }
 
-    private BigInt(long[] bitGroups) {
+    private BigInt(long... bitGroups) {
         this.partials = new long[]{Long.MAX_VALUE};
     }
 
