@@ -1,5 +1,7 @@
 package numerics;
 
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +21,8 @@ class BigIntTest {
             expected[0] = ~expected[1];
         }
         long[] actual = BigInt.trimRedundantBitGroups(expected);
-        assertArrayEquals(expected, actual);
+        String message = "No trim needed for " + Arrays.toString(expected);
+        assertArrayEquals(expected, actual, message);
     }
 
     // TODO: Test trim redundant -1s
