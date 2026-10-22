@@ -11,7 +11,7 @@ public class BigInt implements Comparable<BigInt> {
 
     // TODO: Write tests for this
     static long[] padToLength(long[] bitGroups, int length) {
-        return new long[]{-1L, 0L, +1L};
+        return bitGroups;
     }
 
 
