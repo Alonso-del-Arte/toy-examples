@@ -19,6 +19,23 @@ class BigIntTest {
         assertArrayEquals(expected, actual);
     }
 
+    // TODO: Test trim redundant -1s
+
+    // TODO: Test trim redundant 0s
+
+    // TODO: Test pad to shorter length causes exception
+
+    @Test
+    void testPadToSameLengthLeavesUnchanged() {
+        int length = nextInt(2, 8);
+        long[] expected = new long[length];
+        if (expected[0] == expected[1]) {
+            expected[0] = ~expected[1];
+        }
+        long[] actual = BigInt.padToLength(expected, length);
+        assertArrayEquals(expected, actual);
+    }
+
     @Test
     void testParseRejectsNullString() {
         String message = "Null String should cause exception";
