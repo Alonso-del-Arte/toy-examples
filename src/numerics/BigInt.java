@@ -11,6 +11,12 @@ public class BigInt {
     }
 
     // TODO: Write tests for this
+    public static BigInt parse(String s, byte radix) {
+        long[] array = {0L, -1L};
+        return new BigInt(array);
+    }
+
+    // TODO: Write tests for this
     public static BigInt valueOf(long num) {
         long[] array = {0L, -1L, 0L};
         return new BigInt(array);
