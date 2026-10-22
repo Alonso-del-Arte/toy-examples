@@ -6,14 +6,13 @@ public class BigInt implements Comparable<BigInt> {
 
     // TODO: Write tests for this
     static long[] trimRedundantBitGroups(long[] bitGroups) {
-        return bitGroups;
+        return new long[1];
     }
 
     // TODO: Write tests for this
     static long[] padToLength(long[] bitGroups, int length) {
         return bitGroups;
     }
-
 
     // TODO: Write tests for this
     public static BigInt parse(String s) {
