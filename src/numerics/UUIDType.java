@@ -2,6 +2,11 @@ package numerics;
 
 import java.util.function.Predicate;
 
+/**
+ * Enumerates the UUID versions: eight assigned, and one unknown which could
+ * potentially be assigned as eight different versions in the future.
+ * @author Alonso del Arte
+ */
 public enum UUIDType {
 
     UNKNOWN(UUIDType::isOfUnknownType),
@@ -17,6 +22,14 @@ public enum UUIDType {
             (uuid.getHighBits() & Constants.VERSION_MASK)
                     == Constants.VERSION_3_BITS),
 
+    /**
+     * Pseudorandom UUID version, the most commonly used version. Aside from the
+     * four bits indicating version 4 and the bits indicating the variant, the
+     * bits of a version 4 UUID are unpredictable. For example, if each user of
+     * a given Web service is assigned a UUID upon sign-up, a user who signed up
+     * early could be assigned a UUID that is numerically greater than a user
+     * who signed up much later. Compare {@link #RANDOM_SORTABLE}.
+     */
     RANDOM((UUID uuid) ->
             (uuid.getHighBits() & Constants.VERSION_MASK)
                     == Constants.VERSION_4_BIT),
@@ -29,6 +42,14 @@ public enum UUIDType {
             (uuid.getHighBits() & Constants.VERSION_MASK)
                     == Constants.VERSION_6_BITS),
 
+    /**
+     * Partially pseudorandom UUID version. The first 48 bits comprise a
+     * timestamp. Four bits indicate version 7, and there are bits to indicate
+     * the variant. The rest of the bits are pseudorandom. If each user of a
+     * given Web service is assigned a version 7 UUID upon sign-up, a user who
+     * signs up early should have a UUID that is numerically smaller than the
+     * UUID of a user who signed up later. Compare {@link #RANDOM}.
+     */
     RANDOM_SORTABLE((UUID uuid) ->
             (uuid.getHighBits() & Constants.VERSION_MASK)
                     == Constants.VERSION_7_BITS),
