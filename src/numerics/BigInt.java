@@ -1,5 +1,11 @@
 package numerics;
 
+/**
+ * Represents an integer that is potentially much larger than what a {@code
+ * long} can hold. This one is a toy example because Java has had {@code
+ * java.math.BigInteger} since Version 1.1.
+ * @author Alonso del Arte
+ */
 public class BigInt implements Comparable<BigInt> {
 
     private final long[] partials;
