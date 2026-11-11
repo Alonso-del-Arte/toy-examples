@@ -1,4 +1,5 @@
-This project will be open to Hacktoberfest 2026.
+This project might be open to Hacktoberfest 2027. Hacktoberfest 2026 went by too 
+fast for me.
 
 I'll try to have some interesting so-called "non-code" contribution 
 opportunities.
