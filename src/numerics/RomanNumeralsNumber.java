@@ -19,54 +19,31 @@ public class RomanNumeralsNumber implements Arithmeticable<RomanNumeralsNumber>,
     private final short value;
 
     private static String process(int digit) {
-        switch (digit) {
-            case 0:
-                return "";
-            case 1:
-                return "I";
-            case 2:
-                return "II";
-            case 3:
-                return "III";
-            case 4:
-                return "IV";
-            case 5:
-                return "V";
-            case 9:
-                return "IX";
-            case 10:
-                return "X";
-            case 20:
-                return "XX";
-            case 30:
-                return "XXX";
-            case 40:
-                return "XL";
-            case 50:
-                return "L";
-            case 90:
-                return "XC";
-            case 100:
-                return "C";
-            case 200:
-                return "CC";
-            case 300:
-                return "CCC";
-            case 400:
-                return "CD";
-            case 500:
-                return "D";
-            case 900:
-                return "CM";
-            case 1000:
-                return "M";
-            case 2000:
-                return "MM";
-            case 3000:
-                return "MMM";
-            default:
-                return "???";
-        }
+        return switch (digit) {
+            case 0 -> "";
+            case 1 -> "I";
+            case 2 -> "II";
+            case 3 -> "III";
+            case 4 -> "IV";
+            case 5 -> "V";
+            case 9 -> "IX";
+            case 10 -> "X";
+            case 20 -> "XX";
+            case 30 -> "XXX";
+            case 40 -> "XL";
+            case 50 -> "L";
+            case 90 -> "XC";
+            case 100 -> "C";
+            case 200 -> "CC";
+            case 300 -> "CCC";
+            case 400 -> "CD";
+            case 500 -> "D";
+            case 900 -> "CM";
+            case 1000 -> "M";
+            case 2000 -> "MM";
+            case 3000 -> "MMM";
+            default -> "???";
+        };
     }
 
     @Override
