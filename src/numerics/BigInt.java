@@ -1,5 +1,7 @@
 package numerics;
 
+import arithmetic.NotDivisibleException;
+
 /**
  * Represents an integer that is potentially much larger than what a {@code
  * long} can hold. This one is a toy example because Java has had {@code
@@ -44,6 +46,31 @@ public class BigInt implements Comparable<BigInt> {
     public static BigInt valueOf(long num) {
         long[] array = {0L, -1L, 0L};
         return new BigInt(array);
+    }
+
+    // TODO: Write tests for this
+    public BigInt plus(BigInt addend) {
+        return this;
+    }
+
+    // TODO: Write tests for this
+    public BigInt negate() {
+        return this;
+    }
+
+    // TODO: Write tests for this
+    public BigInt minus(BigInt minuend) {
+        return this;
+    }
+
+    // TODO: Write tests for this
+    public BigInt times(BigInt multiplicand) {
+        return this;
+    }
+
+    // TODO: Write tests for this
+    public BigInt divides(BigInt divisor) throws NotDivisibleException {
+        return this;
     }
 
     // TODO: Write tests for this
