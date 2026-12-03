@@ -45,4 +45,29 @@ class ElementTest {
         assert excMsg.contains(numStr) : containsMsg;
     }
 
+    // TODO: Test known valid atomic numbers 1 to 118
+
+    /**
+     * Test that getInstance( ) rejects excessive atomic numbers. We assume any
+     * number greater than 255 is excessive. This is an arbitrary threshold, but
+     * one unlikely to be exceeded any time soon.
+     */
+    @Test
+    void testGetInstanceRejectsExcessiveAtomicNumber() {
+        short badNumber = (short) ((nextInt() | 256) & Short.MAX_VALUE);
+        String message = "Invalid atomic number " + badNumber
+                + " should cause exception";
+        Throwable t = assertThrows(NoSuchElementException.class, () -> {
+            Element badInstance = Element.getInstance(badNumber);
+            System.out.println(message + ", not given " + badInstance);
+        }, message);
+        String excMsg = t.getMessage();
+        assert excMsg != null : "Exception message should not be null";
+        assert !excMsg.isBlank() : "Exception message should not be blank";
+        String numStr = Short.toString(badNumber);
+        String containsMsg = "Exception message should contain \"" + numStr
+                + "\"";
+        assert excMsg.contains(numStr) : containsMsg;
+    }
+
 }
