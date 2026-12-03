@@ -6,7 +6,7 @@ public class Element {
 
     // TODO: Write tests for this
     public static Element getInstance(short number) {
-        if (number < 0) {
+        if (number < 1) {
             String excMsg = "Number " + number
                     + " is not a valid atomic number";
             throw new NoSuchElementException(excMsg);
