@@ -70,4 +70,27 @@ class ElementTest {
         assert excMsg.contains(numStr) : containsMsg;
     }
 
+    private static class ElementShadow {
+
+        final short atNum;
+
+        final String atSym;
+
+        final Group grp;
+
+        final Period prd;
+
+        final String atName;
+
+        ElementShadow(short number, String symbol, Group group, Period period,
+                      String name) {
+            this.atNum = number;
+            this.atSym = symbol;
+            this.grp = group;
+            this.prd = period;
+            this.atName = name;
+        }
+
+    }
+
 }
