@@ -112,6 +112,19 @@ class ElementTest {
         assert excMsg.contains(numStr) : containsMsg;
     }
 
+    @Test
+    public void testAtomicSymbol() {
+        System.out.println("atomicSymbol");
+        for (ElementShadow shadow : SHADOWS) {
+            short num = shadow.atomNum;
+            Element instance = Element.getInstance(num);
+            String expected = shadow.atomSym;
+            String actual = instance.atomicSymbol();
+            String message = "Getting atomic symbol of " + shadow.atomName;
+            assertEquals(expected, actual, message);
+        }
+    }
+
     private record ElementShadow(short atomNum, String atomSym, Group grp,
                                  Period prd, String atomName) {
 
