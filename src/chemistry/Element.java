@@ -1,21 +1,55 @@
 package chemistry;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.NoSuchElementException;
+import java.util.Map;
+import java.util.Scanner;
 
 public class Element {
 
     private final short num;
 
+    private final String sym;
+
+    private static final Group[] GROUPS = Group.values();
+
+    private static final Period[] PERIODS = Period.values();
+
+    private static final Map<Short, Element> ELEMENTS_BY_NUMBER
+            = new HashMap<>(118);
+
+    private static final Map<String, Element> ELEMENTS_BY_SYMBOL
+            = new HashMap<>(118);
+
+    static {
+        File file = new File("src/chemistry/data.csv");
+        try (Scanner scanner = new Scanner(file)) {
+            while (scanner.hasNext()) {
+                String line = scanner.nextLine();
+                String[] values = line.split(",");
+                short num = Short.parseShort(values[0]);
+                String sym = values[1];
+                Group group = GROUPS[Byte.parseByte(values[2])];
+                Period period = PERIODS[Byte.parseByte(values[3])];
+                String name = values[4];
+                Element element = new Element(num, sym, group, period, name);
+                ELEMENTS_BY_NUMBER.put(num, element);
+            }
+        } catch (FileNotFoundException cause) {
+            throw new RuntimeException(cause);
+        }
+    }
+
     // TODO: Write tests for this
     public static Element getInstance(short number) {
-        if (number < 1 || number > 255) {
-            String excMsg = "Number " + number
-                    + " is not a valid atomic number";
-            throw new NoSuchElementException(excMsg);
+        if (ELEMENTS_BY_NUMBER.containsKey(number)) {
+            return ELEMENTS_BY_NUMBER.get(number);
+        } else {
+            throw new RuntimeException("OOPS");
         }
-        return new Element(number, "???", Group.GROUP1, Period.PERIOD1,
-                "NOT VALID");
     }
 
     // TODO: Write tests for this
@@ -28,9 +62,8 @@ public class Element {
         return this.num;
     }
 
-    // TODO: Write tests for this
     public String atomicSymbol() {
-        return "Huh?";
+        return this.sym;
     }
 
     // TODO: Write tests for this
@@ -61,6 +94,7 @@ public class Element {
     private Element(short number, String symbol, Group group, Period period,
                     String name) {
         this.num = number;
+        this.sym = symbol;
     }
 
     public class Isotope {
