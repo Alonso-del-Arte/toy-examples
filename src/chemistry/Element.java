@@ -18,6 +18,12 @@ public class Element {
 
     private static final Period[] PERIODS = Period.values();
 
+    /**
+     * The number of known elements as of the time this program was written.
+     * This number should be updated for newly discovered elements are given
+     * placeholder symbols and names (e.g., "Uue" and "ununennium" for element
+     * 119).
+     */
     public static final int NUMBER_OF_KNOWN_ELEMENTS = 118;
 
     private static final Map<Short, Element> ELEMENTS_BY_NUMBER
@@ -62,10 +68,21 @@ public class Element {
                 "VALID NOT");
     }
 
+    /**
+     * Gives the atomic number of this element. For the example, suppose this
+     * element is calcium.
+     * @return The atomic number. In the example, this would be 20.
+     */
     public short atomicNumber() {
         return this.num;
     }
 
+    /**
+     * Gives the atomic symbol of this element. Atomic symbols are based on the
+     * Latin names of the elements. For the example, suppose this element is
+     * calcium.
+     * @return The atomic symbol. In the example, this would be "Ca".
+     */
     public String atomicSymbol() {
         return this.sym;
     }
