@@ -27,10 +27,13 @@ public class Element {
     public static final int NUMBER_OF_KNOWN_ELEMENTS = 118;
 
     private static final Map<Short, Element> ELEMENTS_BY_NUMBER
-            = new HashMap<>(118);
+            = new HashMap<>(NUMBER_OF_KNOWN_ELEMENTS);
+
+    private static final int NUMBER_OF_NAMES = 100
+            + 2 * (NUMBER_OF_KNOWN_ELEMENTS - 100);
 
     private static final Map<String, Element> ELEMENTS_BY_SYMBOL
-            = new HashMap<>(118);
+            = new HashMap<>(NUMBER_OF_NAMES);
 
     static {
         File file = new File("src/chemistry/data.csv");
