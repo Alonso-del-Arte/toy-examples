@@ -1,6 +1,11 @@
 package chemistry;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
@@ -8,6 +13,33 @@ import org.junit.jupiter.api.Test;
 import static randomness.ExtendedRandom.nextInt;
 
 class ElementTest {
+
+    private static final Group[] GROUPS = Group.values();
+
+    private static final Period[] PERIODS = Period.values();
+
+    private static final List<ElementShadow> SHADOWS = new ArrayList<>();
+
+    static {
+        File file = new File("src/chemistry/data.csv");
+        try (Scanner scanner = new Scanner(file)) {
+            while (scanner.hasNext()) {
+                String line = scanner.nextLine();
+                String[] values = line.split(",");
+                short num = Short.parseShort(values[0]);
+                String sym = values[1];
+                Group group = GROUPS[Byte.parseByte(values[2])];
+                Period period = PERIODS[Byte.parseByte(values[3])];
+                String name = values[4];
+                ElementShadow shadow = new ElementShadow(num, sym, group,
+                        period, name);
+                SHADOWS.add(shadow);
+                System.out.println("Added " + name);
+            }
+        } catch (FileNotFoundException cause) {
+            throw new RuntimeException(cause);
+        }
+    }
 
     @Test
     void testGetInstanceRejectsNegativeAtomicNumber() {
