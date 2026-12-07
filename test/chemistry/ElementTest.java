@@ -112,26 +112,8 @@ class ElementTest {
         assert excMsg.contains(numStr) : containsMsg;
     }
 
-    private static class ElementShadow {
-
-        final short atomNum;
-
-        final String atomSym;
-
-        final Group grp;
-
-        final Period prd;
-
-        final String atomName;
-
-        ElementShadow(short number, String symbol, Group group, Period period,
-                      String name) {
-            this.atomNum = number;
-            this.atomSym = symbol;
-            this.grp = group;
-            this.prd = period;
-            this.atomName = name;
-        }
+    private record ElementShadow(short atomNum, String atomSym, Group grp,
+                                 Period prd, String atomName) {
 
     }
 
