@@ -1,5 +1,6 @@
 package chemistry;
 
+import java.util.Locale;
 import java.util.NoSuchElementException;
 
 public class Element {
@@ -45,6 +46,16 @@ public class Element {
     // TODO: Write tests for this
     public String name() {
         return "??? what ????";
+    }
+
+    // TODO: Write tests for this
+    public String localizedName(Locale locale) {
+        return "DON'T KNOW";
+    }
+
+    // TODO: Write tests for this
+    public String localizedName() {
+        return "DON'T KNOW EITHER";
     }
 
     private Element(short number, String symbol, Group group, Period period,
