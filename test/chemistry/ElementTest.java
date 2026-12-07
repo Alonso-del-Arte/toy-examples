@@ -76,6 +76,18 @@ class ElementTest {
         assert excMsg.contains(numStr) : containsMsg;
     }
 
+    @Test
+    public void testAtomicNumber() {
+        System.out.println("atomicNumber");
+        for (ElementShadow shadow : SHADOWS) {
+            short expected = shadow.atomNum;
+            Element instance = Element.getInstance(expected);
+            short actual = instance.atomicNumber();
+            String message = "Getting atomic number of " + shadow.atomName;
+            assertEquals(expected, actual, message);
+        }
+    }
+
     // TODO: Tweak excessive atomic number test, rewrite Javadoc accordingly
     /**
      * Test that getInstance( ) rejects excessive atomic numbers. We assume any
