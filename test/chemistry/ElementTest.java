@@ -34,7 +34,6 @@ class ElementTest {
                 ElementShadow shadow = new ElementShadow(num, sym, group,
                         period, name);
                 SHADOWS.add(shadow);
-                System.out.println("Added " + name);
             }
         } catch (FileNotFoundException cause) {
             throw new RuntimeException(cause);
@@ -77,8 +76,7 @@ class ElementTest {
         assert excMsg.contains(numStr) : containsMsg;
     }
 
-    // TODO: Test known valid atomic numbers 1 to 118
-
+    // TODO: Tweak excessive atomic number test, rewrite Javadoc accordingly
     /**
      * Test that getInstance( ) rejects excessive atomic numbers. We assume any
      * number greater than 255 is excessive. This is an arbitrary threshold, but
@@ -104,23 +102,23 @@ class ElementTest {
 
     private static class ElementShadow {
 
-        final short atNum;
+        final short atomNum;
 
-        final String atSym;
+        final String atomSym;
 
         final Group grp;
 
         final Period prd;
 
-        final String atName;
+        final String atomName;
 
         ElementShadow(short number, String symbol, Group group, Period period,
                       String name) {
-            this.atNum = number;
-            this.atSym = symbol;
+            this.atomNum = number;
+            this.atomSym = symbol;
             this.grp = group;
             this.prd = period;
-            this.atName = name;
+            this.atomName = name;
         }
 
     }
