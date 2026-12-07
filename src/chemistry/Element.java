@@ -4,6 +4,8 @@ import java.util.NoSuchElementException;
 
 public class Element {
 
+    private final short num;
+
     // TODO: Write tests for this
     public static Element getInstance(short number) {
         if (number < 1 || number > 255) {
@@ -21,9 +23,8 @@ public class Element {
                 "VALID NOT");
     }
 
-    // TODO: Write tests for this
     public short atomicNumber() {
-        return -1;
+        return this.num;
     }
 
     // TODO: Write tests for this
@@ -48,7 +49,7 @@ public class Element {
 
     private Element(short number, String symbol, Group group, Period period,
                     String name) {
-        //
+        this.num = number;
     }
 
     public class Isotope {
