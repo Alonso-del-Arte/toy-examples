@@ -71,4 +71,3 @@ single responsibility principle in SOLID in that the FINISH WRITING
 * **Idiomatic** &mdash; "feels natural"  FINISH WRITING
 * **Domain-based** &mdash; "the solution domain models the problem domain in 
 language and structure"  FINISH WRITING
-
