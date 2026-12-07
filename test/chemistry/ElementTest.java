@@ -40,6 +40,14 @@ class ElementTest {
         }
     }
 
+    // TODO: Rewrite to use SHADOWS.size( ) as expected value
+    @Test
+    void testNumberOfKnownElementsConstant() {
+        int expected = 118;
+        int actual = Element.NUMBER_OF_KNOWN_ELEMENTS;
+        assertEquals(expected, actual);
+    }
+
     @Test
     void testGetInstanceRejectsNegativeAtomicNumber() {
         short badNumber = (short) (nextInt() | Short.MIN_VALUE);
