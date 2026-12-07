@@ -18,6 +18,9 @@ public class Element {
 
     private static final Period[] PERIODS = Period.values();
 
+    // TODO: Write a test for this
+    public static final int NUMBER_OF_KNOWN_ELEMENTS = Byte.MIN_VALUE;
+
     private static final Map<Short, Element> ELEMENTS_BY_NUMBER
             = new HashMap<>(118);
 
