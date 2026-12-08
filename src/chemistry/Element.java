@@ -66,7 +66,15 @@ public class Element {
         }
     }
 
-    // TODO: Write tests for this
+    /**
+     * Retrieves an element by its atomic number.
+     * @param number The number for which to retrieve a chemical element by. For
+     *               example, 20. Should not be negative, 0 nor greater than
+     *               {@link #NUMBER_OF_KNOWN_ELEMENTS}.
+     * @return The element. In the example, this would be calcium.
+     * @throws NoSuchElementException If {@code number} is negative, 0 or
+     * greater than {@code NUMBER_OF_KNOWN_ELEMENTS}.
+     */
     public static Element getInstance(short number) {
         if (ELEMENTS_BY_NUMBER.containsKey(number)) {
             return ELEMENTS_BY_NUMBER.get(number);
