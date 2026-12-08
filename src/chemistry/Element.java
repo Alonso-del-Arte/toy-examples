@@ -18,6 +18,8 @@ public class Element {
 
     private final Group grp;
 
+    private final Period prd;
+
     private static final Group[] GROUPS = Group.values();
 
     private static final Period[] PERIODS = Period.values();
@@ -52,7 +54,7 @@ public class Element {
                 short num = Short.parseShort(values[0]);
                 String sym = values[1];
                 Group group = GROUPS[Byte.parseByte(values[2])];
-                Period period = PERIODS[Byte.parseByte(values[3])];
+                Period period = PERIODS[Byte.parseByte(values[3]) - 1];
                 String name = values[4];
                 Element element = new Element(num, sym, group, period, name);
                 ELEMENTS_BY_NUMBER.put(num, element);
@@ -104,9 +106,8 @@ public class Element {
         return this.grp;
     }
 
-    // TODO: Write tests for this
     public Period period() {
-        return Period.PERIOD1;
+        return this.prd;
     }
 
     // TODO: Write tests for this
@@ -129,6 +130,7 @@ public class Element {
         this.num = number;
         this.sym = symbol;
         this.grp = group;
+        this.prd = period;
     }
 
     public class Isotope {
