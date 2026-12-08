@@ -73,6 +73,7 @@ class ElementTest {
         String containsMsg = "Exception message should contain \"" + numStr
                 + "\"";
         assert excMsg.contains(numStr) : containsMsg;
+        System.out.println("\"" + excMsg + "\"");
     }
 
     @Test
@@ -91,6 +92,7 @@ class ElementTest {
         String containsMsg = "Exception message should contain \"" + numStr
                 + "\"";
         assert excMsg.contains(numStr) : containsMsg;
+        System.out.println("\"" + excMsg + "\"");
     }
 
     @Test
@@ -130,6 +132,7 @@ class ElementTest {
         String containsMsg = "Exception message should contain \"" + numStr
                 + "\"";
         assert excMsg.contains(numStr) : containsMsg;
+        System.out.println("\"" + excMsg + "\"");
     }
 
     @Test
@@ -141,6 +144,19 @@ class ElementTest {
             String expected = shadow.atomSym;
             String actual = instance.atomicSymbol();
             String message = "Getting atomic symbol of " + shadow.atomName;
+            assertEquals(expected, actual, message);
+        }
+    }
+
+    @Test
+    void testGroup() {
+        System.out.println("group");
+        for (ElementShadow shadow : SHADOWS) {
+            short num = shadow.atomNum;
+            Element instance = Element.getInstance(num);
+            Group expected = shadow.grp();
+            Group actual = instance.group();
+            String message = "Getting group of " + shadow.atomName;
             assertEquals(expected, actual, message);
         }
     }
