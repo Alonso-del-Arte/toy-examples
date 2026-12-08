@@ -37,7 +37,7 @@ class ElementTest {
                 short num = Short.parseShort(values[0]);
                 String sym = values[1];
                 Group group = GROUPS[Byte.parseByte(values[2])];
-                Period period = PERIODS[Byte.parseByte(values[3])];
+                Period period = PERIODS[Byte.parseByte(values[3]) - 1];
                 String name = values[4];
                 ElementShadow shadow = new ElementShadow(num, sym, group,
                         period, name);
@@ -157,6 +157,19 @@ class ElementTest {
             Group expected = shadow.grp();
             Group actual = instance.group();
             String message = "Getting group of " + shadow.atomName;
+            assertEquals(expected, actual, message);
+        }
+    }
+
+    @Test
+    void testPeriod() {
+        System.out.println("period");
+        for (ElementShadow shadow : SHADOWS) {
+            short num = shadow.atomNum;
+            Element instance = Element.getInstance(num);
+            Period expected = shadow.prd();
+            Period actual = instance.period();
+            String message = "Getting period of " + shadow.atomName;
             assertEquals(expected, actual, message);
         }
     }
