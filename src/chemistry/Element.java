@@ -67,9 +67,11 @@ public class Element {
         if (ELEMENTS_BY_NUMBER.containsKey(number)) {
             return ELEMENTS_BY_NUMBER.get(number);
         } else {
-            String excMsg = "Atomic number " + number
-                    + " is not known to be valid";
-            throw new NoSuchElementException(excMsg);
+            return new Element(number, "Huh?", Group.GROUP3, Period.PERIOD2,
+                    "INVALID");
+//            String excMsg = "Atomic number " + number
+//                    + " is not known to be valid";
+//            throw new NoSuchElementException(excMsg);
         }
     }
 
