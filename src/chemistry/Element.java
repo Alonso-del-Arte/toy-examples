@@ -2,6 +2,8 @@ package chemistry;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.NoSuchElementException;
@@ -36,8 +38,12 @@ public class Element {
             = new HashMap<>(NUMBER_OF_NAMES);
 
     static {
-        File file = new File("src/chemistry/data.csv");
-        try (Scanner scanner = new Scanner(file)) {
+        InputStream source = Element.class.getClassLoader()
+                .getResourceAsStream("chemistry/data.csv");
+        try {
+            assert source != null
+                    : "data.csv should be in same directory as class";
+            Scanner scanner = new Scanner(source);
             while (scanner.hasNext()) {
                 String line = scanner.nextLine();
                 String[] values = line.split(",");
@@ -49,8 +55,10 @@ public class Element {
                 Element element = new Element(num, sym, group, period, name);
                 ELEMENTS_BY_NUMBER.put(num, element);
             }
-        } catch (FileNotFoundException cause) {
-            throw new RuntimeException(cause);
+            scanner.close();
+            source.close();
+        } catch (IOException ioe) {
+            throw new RuntimeException(ioe);
         }
     }
 
