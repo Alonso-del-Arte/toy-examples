@@ -16,6 +16,8 @@ public class Element {
 
     private final String sym;
 
+    private final Group grp;
+
     private static final Group[] GROUPS = Group.values();
 
     private static final Period[] PERIODS = Period.values();
@@ -98,9 +100,8 @@ public class Element {
         return this.sym;
     }
 
-    // TODO: Write tests for this
     public Group group() {
-        return Group.GROUP1;
+        return this.grp;
     }
 
     // TODO: Write tests for this
@@ -127,6 +128,7 @@ public class Element {
                     String name) {
         this.num = number;
         this.sym = symbol;
+        this.grp = group;
     }
 
     public class Isotope {
