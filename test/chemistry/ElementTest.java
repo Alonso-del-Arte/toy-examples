@@ -105,15 +105,18 @@ class ElementTest {
         }
     }
 
-    // TODO: Tweak excessive atomic number test, rewrite Javadoc accordingly
     /**
-     * Test that getInstance( ) rejects excessive atomic numbers. We assume any
-     * number greater than 255 is excessive. This is an arbitrary threshold, but
-     * one unlikely to be exceeded any time soon.
+     * Test that getInstance( ) rejects excessive atomic numbers. Any value
+     * greater than {@link Element#NUMBER_OF_KNOWN_ELEMENTS} is considered
+     * excessive. I assume, perhaps incorrectly, that if a new element is
+     * discovered, its atomic number will be precisely 1 greater than the
+     * element now currently known to have the greatest atomic number.
      */
     @Test
     void testGetInstanceRejectsExcessiveAtomicNumber() {
-        short badNumber = (short) ((nextInt() | 256) & Short.MAX_VALUE);
+        int origin = Element.NUMBER_OF_KNOWN_ELEMENTS + 1;
+        int bound = -Short.MIN_VALUE;
+        short badNumber = (short) nextInt(origin, bound);
         String message = "Invalid atomic number " + badNumber
                 + " should cause exception";
         Throwable t = assertThrows(NoSuchElementException.class, () -> {
