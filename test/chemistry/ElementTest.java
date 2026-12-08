@@ -50,7 +50,6 @@ class ElementTest {
         }
     }
 
-    // TODO: Rewrite to use SHADOWS.size( ) as expected value
     @Test
     void testNumberOfKnownElementsConstant() {
         int expected = 118;
