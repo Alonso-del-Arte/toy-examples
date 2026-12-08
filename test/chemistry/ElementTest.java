@@ -12,6 +12,14 @@ import org.junit.jupiter.api.Test;
 
 import static randomness.ExtendedRandom.nextInt;
 
+/**
+ * Tests of the Element class. I expect these tests to be run through the
+ * auspices of an integrated development environment (IDE) such as JetBrains
+ * IntelliJ IDEA. The class under test is configured to find the data.csv file
+ * duplicated into the classpath, whereas this test class uses the original file
+ * from the source package directory.
+ * @author Alonso del Arte
+ */
 class ElementTest {
 
     private static final Group[] GROUPS = Group.values();
@@ -36,7 +44,9 @@ class ElementTest {
                 SHADOWS.add(shadow);
             }
         } catch (FileNotFoundException cause) {
-            throw new RuntimeException(cause);
+            String message
+                    = "Try running these tests through an IDE like IntelliJ";
+            throw new RuntimeException(message, cause);
         }
     }
 
