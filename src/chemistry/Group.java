@@ -6,6 +6,11 @@ public enum Group {
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17, GROUP18;
 
+    @Override
+    public String toString() {
+        return "_";
+    }
+
     public String nomenclatureMendeleev() {
         return "SORRY, NOT IMPLEMENTED YET";
     }
