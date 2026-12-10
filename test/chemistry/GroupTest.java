@@ -71,4 +71,13 @@ class GroupTest {
         assertEquals(expected, Group.GROUP15.nomenclatureMendeleev(), message);
     }
 
+    @Test
+    void testNomenclatureMendeleevGroupVI() {
+        String expected = "VI";
+        String message = Group.GROUP6.name() + " and " + Group.GROUP16.name()
+                + " should have Mendeleev nomenclature " + expected;
+        assertEquals(expected, Group.GROUP6.nomenclatureMendeleev(), message);
+        assertEquals(expected, Group.GROUP16.nomenclatureMendeleev(), message);
+    }
+
 }
