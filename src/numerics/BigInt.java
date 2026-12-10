@@ -79,6 +79,10 @@ public class BigInt implements Comparable<BigInt> {
     }
 
     public BigInt(long... bitGroups) {
+        if (bitGroups == null) {
+            String excMsg = "Bit groups should not be null";
+            throw new NullPointerException(excMsg);
+        }
         this.partials = new long[]{Long.MAX_VALUE};
     }
 
