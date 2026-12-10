@@ -23,6 +23,9 @@ public enum Group {
             case 2:
             case 12:
                 return "II";
+            case 3:
+            case 13:
+                return "III";
             default:
                 return "SORRY, NOT IMPLEMENTED YET";
         }
