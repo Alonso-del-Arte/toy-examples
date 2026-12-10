@@ -8,7 +8,11 @@ public enum Group {
 
     @Override
     public String toString() {
-        return "_";
+        if (this.ordinal() == 0) {
+            return "_";
+        } else {
+            return Integer.toString(this.ordinal());
+        }
     }
 
     public String nomenclatureMendeleev() {
