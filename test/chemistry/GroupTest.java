@@ -30,7 +30,7 @@ class GroupTest {
     void testNomenclatureMendeleevGroupI() {
         String expected = "I";
         String message = Group.GROUP1.name() + " and " + Group.GROUP11.name()
-                + " should have Mendeleev nomenclature I";
+                + " should have Mendeleev nomenclature " + expected;
         assertEquals(expected, Group.GROUP1.nomenclatureMendeleev(), message);
         assertEquals(expected, Group.GROUP11.nomenclatureMendeleev(), message);
     }
@@ -39,7 +39,7 @@ class GroupTest {
     void testNomenclatureMendeleevGroupII() {
         String expected = "II";
         String message = Group.GROUP2.name() + " and " + Group.GROUP12.name()
-                + " should have Mendeleev nomenclature I";
+                + " should have Mendeleev nomenclature " + expected;
         assertEquals(expected, Group.GROUP2.nomenclatureMendeleev(), message);
         assertEquals(expected, Group.GROUP12.nomenclatureMendeleev(), message);
     }
