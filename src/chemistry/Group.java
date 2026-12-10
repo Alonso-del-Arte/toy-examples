@@ -23,4 +23,8 @@ public enum Group {
         return "SORRY, NOT IMPLEMENTED YET";
     }
 
+    public String nomenclatureOldIUPAC() {
+        return "SORRY, NOT IMPLEMENTED YET";
+    }
+
 }
