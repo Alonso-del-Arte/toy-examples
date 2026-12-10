@@ -17,6 +17,7 @@ public enum Group {
 
     public String nomenclatureMendeleev() {
         return switch (this.ordinal()) {
+            case 0, 18 -> "_";
             case 1, 11 -> "I";
             case 2, 12 -> "II";
             case 3, 13 -> "III";
