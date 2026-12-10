@@ -16,19 +16,12 @@ public enum Group {
     }
 
     public String nomenclatureMendeleev() {
-        switch (this.ordinal()) {
-            case 1:
-            case 11:
-                return "I";
-            case 2:
-            case 12:
-                return "II";
-            case 3:
-            case 13:
-                return "III";
-            default:
-                return "SORRY, NOT IMPLEMENTED YET";
-        }
+        return switch (this.ordinal()) {
+            case 1, 11 -> "I";
+            case 2, 12 -> "II";
+            case 3, 13 -> "III";
+            default -> "SORRY, NOT IMPLEMENTED YET";
+        };
     }
 
     public String nomenclatureCAS() {
