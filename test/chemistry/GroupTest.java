@@ -100,4 +100,15 @@ class GroupTest {
         assertEquals(expected, Group.GROUP10.nomenclatureMendeleev(), message);
     }
 
+    @Test
+    void testNoNomenclatureFromMendeleev() {
+        String expected = "_";
+        String message = Group.INNER_TRANSITION.name() + " and "
+                + Group.GROUP18.name()
+                + " should have no Mendeleev nomenclature";
+        assertEquals(expected, Group.INNER_TRANSITION.nomenclatureMendeleev(),
+                message);
+        assertEquals(expected, Group.GROUP18.nomenclatureMendeleev(), message);
+    }
+
 }
