@@ -16,7 +16,7 @@ public enum Group {
     }
 
     public String nomenclatureMendeleev() {
-        return "SORRY, NOT IMPLEMENTED YET";
+        return "I";
     }
 
     public String nomenclatureCAS() {
