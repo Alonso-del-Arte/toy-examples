@@ -20,6 +20,7 @@ public enum Group {
             case 1, 11 -> "I";
             case 2, 12 -> "II";
             case 3, 13 -> "III";
+            case 4, 14 -> "IV";
             default -> "SORRY, NOT IMPLEMENTED YET";
         };
     }
