@@ -70,4 +70,21 @@ class BigIntTest {
         System.out.println("\"" + excMsg + "\"");
     }
 
+    private static long[] giveBadBigGroups() {
+        return null;
+    }
+
+    @Test
+    void testConstructorRejectsNullBitGroups() {
+        String message = "Null bit groups should cause exception";
+        Throwable t = assertThrows(NullPointerException.class, () -> {
+            BigInt badResult = new BigInt(giveBadBigGroups());
+            System.out.println(message + ", not given result " + badResult);
+        }, message);
+        String excMsg = t.getMessage();
+        assert excMsg != null : "Exception message should not be null";
+        assert !excMsg.isBlank() : "Exception message should not be blank";
+        System.out.println("\"" + excMsg + "\"");
+    }
+
 }
