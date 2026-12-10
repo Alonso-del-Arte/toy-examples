@@ -19,4 +19,8 @@ public enum Group {
         return "SORRY, NOT IMPLEMENTED YET";
     }
 
+    public String nomenclatureCAS() {
+        return "SORRY, NOT IMPLEMENTED YET";
+    }
+
 }
