@@ -22,6 +22,7 @@ public enum Group {
             case 3, 13 -> "III";
             case 4, 14 -> "IV";
             case 5, 15 -> "V";
+            case 6, 16 -> "VI";
             default -> "SORRY, NOT IMPLEMENTED YET";
         };
     }
