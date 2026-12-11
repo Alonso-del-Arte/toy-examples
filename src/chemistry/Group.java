@@ -30,7 +30,7 @@ public enum Group {
     }
 
     public String nomenclatureCAS() {
-        return "SORRY, NOT IMPLEMENTED YET";
+        return "IA";
     }
 
     public String nomenclatureOldIUPAC() {
