@@ -130,7 +130,7 @@ public class Element {
 
     // TODO: Write tests for this
     public String localizedName() {
-        return "DON'T KNOW EITHER";
+        return this.localizedName(Locale.CANADA_FRENCH);
     }
 
     private Element(short number, String symbol, Group group, Period period,
