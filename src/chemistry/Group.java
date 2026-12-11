@@ -30,16 +30,12 @@ public enum Group {
     }
 
     public String nomenclatureCAS() {
-        switch (this.ordinal()) {
-            case 1:
-                return "IA";
-            case 2:
-                return "IIA";
-            case 3:
-                return "IIIB";
-            default:
-                return "? HUH ?";
-        }
+        return switch (this.ordinal()) {
+            case 1 -> "IA";
+            case 2 -> "IIA";
+            case 3 -> "IIIB";
+            default -> "? HUH ?";
+        };
     }
 
     public String nomenclatureOldIUPAC() {
