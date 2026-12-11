@@ -30,6 +30,7 @@ public enum Group {
     }
 
     public String nomenclatureCAS() {
+        if (this.ordinal() == 2) return "IIA";
         return "IA";
     }
 
