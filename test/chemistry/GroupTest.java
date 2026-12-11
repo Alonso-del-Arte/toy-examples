@@ -151,4 +151,12 @@ class GroupTest {
         assertEquals(expected, actual, message);
     }
 
+    @Test
+    void testNomenclatureCASGroupVIB() {
+        String expected = "VIB";
+        String actual = Group.GROUP6.nomenclatureCAS();
+        String message = "Getting CAS nomenclature for " + Group.GROUP6.name();
+        assertEquals(expected, actual, message);
+    }
+
 }
