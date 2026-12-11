@@ -35,6 +35,7 @@ public enum Group {
             case 2 -> "IIA";
             case 3 -> "IIIB";
             case 4 -> "IVB";
+            case 5 -> "VB";
             default -> "? HUH ?";
         };
     }
