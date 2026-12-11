@@ -111,4 +111,12 @@ class GroupTest {
         assertEquals(expected, Group.GROUP18.nomenclatureMendeleev(), message);
     }
 
+    @Test
+    void testNomenclatureCASGroupIA() {
+        String expected = "IA";
+        String actual = Group.GROUP1.nomenclatureCAS();
+        String message = "Getting CAS nomenclature for " + Group.GROUP1.name();
+        assertEquals(expected, actual, message);
+    }
+
 }
