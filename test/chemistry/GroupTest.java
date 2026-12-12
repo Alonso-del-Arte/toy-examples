@@ -178,4 +178,12 @@ class GroupTest {
         assertEquals(expected, Group.GROUP10.nomenclatureCAS(), message);
     }
 
+    @Test
+    void testNomenclatureCASGroupIB() {
+        String expected = "IB";
+        String actual = Group.GROUP11.nomenclatureCAS();
+        String message = "Getting CAS nomenclature for " + Group.GROUP11.name();
+        assertEquals(expected, actual, message);
+    }
+
 }
