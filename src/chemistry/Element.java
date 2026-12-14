@@ -23,6 +23,8 @@ public class Element {
 
     private final Period prd;
 
+    private final String nameInLatin;
+
     private static final Group[] GROUPS = Group.values();
 
     private static final Period[] PERIODS = Period.values();
@@ -121,9 +123,8 @@ public class Element {
         return this.prd;
     }
 
-    // TODO: Write tests for this
     public String name() {
-        return "??? what ????";
+        return this.nameInLatin;
     }
 
     /**
@@ -165,6 +166,7 @@ public class Element {
         this.sym = symbol;
         this.grp = group;
         this.prd = period;
+        this.nameInLatin = name;
     }
 
     public class Isotope {
