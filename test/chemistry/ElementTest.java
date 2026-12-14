@@ -184,6 +184,22 @@ class ElementTest {
         fail("WRITE THIS TEST");
     }
 
+    @Test
+    void testLocalizedName() {
+        System.out.println("localizedName");
+        for (Locale locale : LOCALES) {
+            for (ElementShadow shadow : SHADOWS) {
+                short num = shadow.atomNum;
+                Element instance = Element.getInstance(num);
+                String expected = shadow.localizedName(locale);
+                String actual = instance.localizedName(locale);
+                String message = "Getting name of " + shadow.atomName
+                        + " in locale " + locale.getDisplayName();
+                assertEquals(expected, actual, message);
+            }
+        }
+    }
+
     private record ElementShadow(short atomNum, String atomSym, Group grp,
                                  Period prd, String atomName) {
 
