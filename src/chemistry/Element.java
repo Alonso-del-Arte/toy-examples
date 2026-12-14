@@ -126,6 +126,17 @@ public class Element {
         return "??? what ????";
     }
 
+    /**
+     * Gives the name of the element in the specified locale, drawn from the
+     * best matching resource bundle. In the worst case scenario, the best
+     * matching resource bundle is for the locale en-US. For the example,
+     * suppose this element is the one with atomic number 55, atomic symbol Cs.
+     * @param locale The locale for which to get the name of the element. For
+     *               example, en-GB.
+     * @return The name of the element in {@code locale}, subject to the
+     * appropriate resource bundle being available to this program. In the
+     * example, this would be "caesium".
+     */
     public String localizedName(Locale locale) {
         ResourceBundle res
                 = ResourceBundle.getBundle("i18n.ChemicalElements", locale);
@@ -133,6 +144,17 @@ public class Element {
         return res.getString(key);
     }
 
+    /**
+     * Gives the name of the element in the default locale, drawn from the
+     * best matching resource bundle. In the worst case scenario, the best
+     * matching resource bundle is for the locale en-US. For the example,
+     * suppose this element is the one with atomic number 55, atomic symbol Cs,
+     * and suppose your default locale is en-US.
+     * @return The name of the element in the default locale. In the example, if
+     * the default locale is en-US or if the locale is one for which a better
+     * matching resource bundle could not be found, this function would return
+     * "cesium".
+     */
     public String localizedName() {
         return this.localizedName(Locale.getDefault());
     }
