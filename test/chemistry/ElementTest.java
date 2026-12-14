@@ -179,9 +179,17 @@ class ElementTest {
         }
     }
 
+    @Test
     void testName() {
         System.out.println("name");
-        fail("WRITE THIS TEST");
+        for (ElementShadow shadow : SHADOWS) {
+            short num = shadow.atomNum;
+            Element instance = Element.getInstance(num);
+            String expected = shadow.atomName;
+            String actual = instance.name();
+            String message = "Getting name of element number " + num;
+            assertEquals(expected, actual, message);
+        }
     }
 
     @Test
