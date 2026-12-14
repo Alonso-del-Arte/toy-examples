@@ -200,6 +200,30 @@ class ElementTest {
         }
     }
 
+    @Test
+    void testLocalizedNameForDefaultLocale() {
+        Locale initial = Locale.getDefault();
+        String initialLocaleName = initial.getDisplayName();
+        System.out.println("About to change default locale "
+                + initialLocaleName);
+        for (Locale locale : LOCALES) {
+            Locale.setDefault(locale);
+            System.out.println("Current locale is " + locale.getDisplayName());
+            for (ElementShadow shadow : SHADOWS) {
+                short num = shadow.atomNum;
+                Element instance = Element.getInstance(num);
+                String expected = instance.localizedName(locale);
+                String actual = instance.localizedName();
+                String message = "Getting name of " + shadow.atomName
+                        + " in locale " + locale.getDisplayName()
+                        + " as default locale";
+                assertEquals(expected, actual, message);
+            }
+            Locale.setDefault(initial);
+        }
+        System.out.println("Restored default locale " + initialLocaleName);
+    }
+
     private record ElementShadow(short atomNum, String atomSym, Group grp,
                                  Period prd, String atomName) {
 
