@@ -133,9 +133,8 @@ public class Element {
         return res.getString(key);
     }
 
-    // TODO: Write tests for this
     public String localizedName() {
-        return this.localizedName(Locale.UK);
+        return this.localizedName(Locale.getDefault());
     }
 
     private Element(short number, String symbol, Group group, Period period,
