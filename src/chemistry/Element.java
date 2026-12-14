@@ -135,7 +135,7 @@ public class Element {
 
     // TODO: Write tests for this
     public String localizedName() {
-        return this.localizedName(Locale.CANADA_FRENCH);
+        return this.localizedName(Locale.UK);
     }
 
     private Element(short number, String symbol, Group group, Period period,
