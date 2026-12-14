@@ -10,6 +10,13 @@ import java.util.NoSuchElementException;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * Represents an element of the periodic table, such as hydrogen or iron. Atomic
+ * number, group, period, symbol and name in Latin for each element are loaded
+ * from a CSV file in the same package as this class. Names in English and other
+ * languages are loaded from resource bundles in the i18n package.
+ * @author Alonso del Arte
+ */
 public class Element {
 
     private final short num;
