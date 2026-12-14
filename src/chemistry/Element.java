@@ -2,11 +2,9 @@ package chemistry;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.NoSuchElementException;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
+
+import static textops.TextCalculator.padLeft;
 
 /**
  * Represents an element of the periodic table, such as hydrogen or iron. Atomic
@@ -128,9 +126,11 @@ public class Element {
         return "??? what ????";
     }
 
-    // TODO: Write tests for this
     public String localizedName(Locale locale) {
-        return "DON'T KNOW";
+        ResourceBundle res
+                = ResourceBundle.getBundle("i18n.ChemicalElements", locale);
+        String key = "name" + padLeft(Short.toString(this.num), 3, '0');
+        return res.getString(key);
     }
 
     // TODO: Write tests for this
