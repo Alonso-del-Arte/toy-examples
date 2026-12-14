@@ -4,13 +4,16 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.NoSuchElementException;
+import java.util.ResourceBundle;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import static randomness.ExtendedRandom.nextInt;
+import static textops.TextCalculator.padLeft;
 
 /**
  * Tests of the Element class. I expect these tests to be run through the
@@ -21,6 +24,8 @@ import static randomness.ExtendedRandom.nextInt;
  * @author Alonso del Arte
  */
 class ElementTest {
+
+    private static final Locale[] LOCALES = Locale.getAvailableLocales();
 
     private static final Group[] GROUPS = Group.values();
 
@@ -176,6 +181,13 @@ class ElementTest {
 
     private record ElementShadow(short atomNum, String atomSym, Group grp,
                                  Period prd, String atomName) {
+
+        String localizedName(Locale locale) {
+            ResourceBundle res
+                    = ResourceBundle.getBundle("i18n.ChemicalElements", locale);
+            String key = "name" + padLeft(Short.toString(this.atomNum), 3, '0');
+            return res.getString(key);
+        }
 
     }
 
