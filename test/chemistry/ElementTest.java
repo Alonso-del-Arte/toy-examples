@@ -208,7 +208,6 @@ class ElementTest {
                 + initialLocaleName);
         for (Locale locale : LOCALES) {
             Locale.setDefault(locale);
-            System.out.println("Current locale is " + locale.getDisplayName());
             for (ElementShadow shadow : SHADOWS) {
                 short num = shadow.atomNum;
                 Element instance = Element.getInstance(num);
