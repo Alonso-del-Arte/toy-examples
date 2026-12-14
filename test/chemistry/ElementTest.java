@@ -179,6 +179,11 @@ class ElementTest {
         }
     }
 
+    void testName() {
+        System.out.println("name");
+        fail("WRITE THIS TEST");
+    }
+
     private record ElementShadow(short atomNum, String atomSym, Group grp,
                                  Period prd, String atomName) {
 
