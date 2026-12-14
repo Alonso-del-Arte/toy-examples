@@ -101,7 +101,7 @@ class ElementTest {
     }
 
     @Test
-    public void testAtomicNumber() {
+    void testAtomicNumber() {
         System.out.println("atomicNumber");
         for (ElementShadow shadow : SHADOWS) {
             short expected = shadow.atomNum;
@@ -141,7 +141,7 @@ class ElementTest {
     }
 
     @Test
-    public void testAtomicSymbol() {
+    void testAtomicSymbol() {
         System.out.println("atomicSymbol");
         for (ElementShadow shadow : SHADOWS) {
             short num = shadow.atomNum;
