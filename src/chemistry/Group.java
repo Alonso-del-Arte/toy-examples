@@ -52,7 +52,7 @@ public enum Group {
     }
 
     public String nomenclatureOldIUPAC() {
-        return "SORRY, NOT IMPLEMENTED YET";
+        return "IA";
     }
 
 }
