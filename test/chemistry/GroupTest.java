@@ -242,4 +242,13 @@ class GroupTest {
         assertEquals(expected, actual, message);
     }
 
+    @Test
+    void testNoCASNomenclature() {
+        String expected = "_";
+        String actual = Group.INNER_TRANSITION.nomenclatureCAS();
+        String message = "Getting CAS nomenclature for "
+                + Group.INNER_TRANSITION.name();
+        assertEquals(expected, actual, message);
+    }
+
 }
