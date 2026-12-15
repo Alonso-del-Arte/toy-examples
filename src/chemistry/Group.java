@@ -52,16 +52,12 @@ public enum Group {
     }
 
     public String nomenclatureOldIUPAC() {
-        switch (this.ordinal()) {
-            case 1:
-                return "IA";
-            case 2:
-                return "IIA";
-            case 3:
-                return "IIIA";
-            default:
-                return "? huh ?";
-        }
+        return switch (this.ordinal()) {
+            case 1 -> "IA";
+            case 2 -> "IIA";
+            case 3 -> "IIIA";
+            default -> "? huh ?";
+        };
     }
 
 }
