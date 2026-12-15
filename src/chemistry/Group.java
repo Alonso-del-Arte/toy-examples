@@ -52,6 +52,7 @@ public enum Group {
     }
 
     public String nomenclatureOldIUPAC() {
+        if (this.ordinal() == 2) return "IIA";
         return "IA";
     }
 
