@@ -31,6 +31,7 @@ public enum Group {
 
     public String nomenclatureCAS() {
         return switch (this.ordinal()) {
+            case 0 -> "_";
             case 1 -> "IA";
             case 2 -> "IIA";
             case 3 -> "IIIB";
