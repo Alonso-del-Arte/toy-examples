@@ -56,6 +56,7 @@ public enum Group {
             case 1 -> "IA";
             case 2 -> "IIA";
             case 3 -> "IIIA";
+            case 4 -> "IVA";
             default -> "? huh ?";
         };
     }
