@@ -107,9 +107,9 @@ public class Element {
 
     /**
      * Gives the atomic symbol of this element. Atomic symbols are based on the
-     * Latin names of the elements. For the example, suppose this element is
-     * calcium.
-     * @return The atomic symbol. In the example, this would be "Ca".
+     * Latin names of the elements (see {@link #name()}). For the example,
+     * suppose this element is iron.
+     * @return The atomic symbol. In the example, this would be "Fe".
      */
     public String atomicSymbol() {
         return this.sym;
@@ -123,6 +123,14 @@ public class Element {
         return this.prd;
     }
 
+    /**
+     * Gives the name of the element in Latin. For the name of the element in a
+     * given locale or in the default locale, use {@link #localizedName(Locale)}
+     * or {@link #localizedName()}. For the example, suppose this element is
+     * tungsten.
+     * @return The name of the element in Latin. For the example, this would be
+     * "wolframium".
+     */
     public String name() {
         return this.nameInLatin;
     }
