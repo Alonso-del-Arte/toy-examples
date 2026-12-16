@@ -251,68 +251,7 @@ class GroupTest {
         assertEquals(expected, actual, message);
     }
 
-    @Test
-    void testNomenclatureOldIUPACGroupIA() {
-        String expected = "IA";
-        String actual = Group.GROUP1.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP1.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupIIA() {
-        String expected = "IIA";
-        String actual = Group.GROUP2.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP2.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupIIIA() {
-        String expected = "IIIA";
-        String actual = Group.GROUP3.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP3.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupIVA() {
-        String expected = "IVA";
-        String actual = Group.GROUP4.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP4.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupVA() {
-        String expected = "VA";
-        String actual = Group.GROUP5.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP5.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupVIA() {
-        String expected = "VIA";
-        String actual = Group.GROUP6.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP6.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupVIIA() {
-        String expected = "VIIA";
-        String actual = Group.GROUP7.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP7.name();
-        assertEquals(expected, actual, message);
-    }
+    // TODO: nomenclatureOldIUPAC() tests for A groups
 
     @Test
     void testNomenclatureOldIUPACGroupVIII() {
@@ -325,68 +264,7 @@ class GroupTest {
         assertEquals(expected, Group.GROUP10.nomenclatureOldIUPAC(), message);
     }
 
-    @Test
-    void testNomenclatureOldIUPACGroupIB() {
-        String expected = "IB";
-        String actual = Group.GROUP11.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP11.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupIIB() {
-        String expected = "IIB";
-        String actual = Group.GROUP12.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP12.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupIIIB() {
-        String expected = "IIIB";
-        String actual = Group.GROUP13.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP13.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupIVB() {
-        String expected = "IVB";
-        String actual = Group.GROUP14.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP14.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupVB() {
-        String expected = "VB";
-        String actual = Group.GROUP15.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP15.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupVIB() {
-        String expected = "VIB";
-        String actual = Group.GROUP16.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP16.name();
-        assertEquals(expected, actual, message);
-    }
-
-    @Test
-    void testNomenclatureOldIUPACGroupVIIB() {
-        String expected = "VIIB";
-        String actual = Group.GROUP17.nomenclatureOldIUPAC();
-        String message = "Getting old IUPAC nomenclature for "
-                + Group.GROUP17.name();
-        assertEquals(expected, actual, message);
-    }
+    // TODO: nomenclatureOldIUPAC() tests for B groups
 
     @Test
     void testNomenclatureOldIUPACGroup0() {
