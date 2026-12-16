@@ -33,7 +33,13 @@ public enum Group {
      */
     GROUP4,
 
-    GROUP5, GROUP6, GROUP7,
+    /**
+     * Group 5 elements. Mendeleev nomenclature V, CAS nomenclature VB, old
+     * IUPAC nomenclature VA.
+     */
+    GROUP5,
+
+    GROUP6, GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
