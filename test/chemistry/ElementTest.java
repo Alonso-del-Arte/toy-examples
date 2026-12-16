@@ -231,6 +231,25 @@ class ElementTest {
         System.out.println("Restored default locale " + initialLocaleName);
     }
 
+    @Test
+    void testIsotopeToString() {
+        for (ElementShadow shadow : SHADOWS) {
+            short number = shadow.atomNum;
+            Element element = Element.getInstance(number);
+            short neutrons = (short) (number + nextInt(4));
+            Element.Isotope instance = element.getIsotope(neutrons);
+            String expected = shadow.atomSym() + "-" + neutrons;
+            String actual = instance.toString();
+            String message = "Hyphen notation for " + shadow.atomName
+                    + " atom with " + neutrons + " neutrons";
+            assertEquals(expected, actual, message);
+        }
+    }
+
+    // TODO: Test getIsotope() rejects negative neutron counts
+
+    // TODO: Test getIsotope() rejects excessive neutron counts
+
     private record ElementShadow(short atomNum, String atomSym, Group grp,
                                  Period prd, String atomName) {
 
