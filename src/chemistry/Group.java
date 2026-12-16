@@ -9,7 +9,13 @@ public enum Group {
      */
     INNER_TRANSITION,
 
-    GROUP1, GROUP2, GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
+    /**
+     * Group 1 elements: hydrogen and the alkali metals. Mendeleev nomenclature
+     * I, CAS and old IUPAC nomenclature IA.
+     */
+    GROUP1,
+
+    GROUP2, GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
