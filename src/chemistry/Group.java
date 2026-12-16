@@ -39,7 +39,13 @@ public enum Group {
      */
     GROUP5,
 
-    GROUP6, GROUP7,
+    /**
+     * Group 6 elements. Mendeleev nomenclature VI, CAS nomenclature VIB, old
+     * IUPAC nomenclature VIA.
+     */
+    GROUP6,
+
+    GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
