@@ -184,6 +184,26 @@ public class Element {
 
     public class Isotope {
 
+        // TODO: Write tests for this
+        public short massNumber() {
+            return -1;
+        }
+
+        // TODO: Write tests for this
+        public short neutronTotal() {
+            return -2;
+        }
+
+        // TODO: Write tests for this
+        public String toTeXStringAZE() {
+            return "SORRY, NOT IMPLEMENTED YET";
+        }
+
+        // TODO: Write tests for this
+        public String toTeXString() {
+            return "IMPLEMENTED NOT YET, SORRY";
+        }
+
         private Isotope(short neutronCount) {
             //
         }
