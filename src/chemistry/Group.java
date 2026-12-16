@@ -59,7 +59,12 @@ public enum Group {
             case 0 -> "_";
             case 8, 9, 10 -> "VIII";
             case 18 -> "0";
-            default -> new RomanNumeralsNumber(ord) + "A";
+            default -> {
+                char letter = (char) ('A' + ord / 10);
+                int ordAdjust = (letter == 'B') ? 10 : 0;
+                yield new RomanNumeralsNumber(ord - ordAdjust).toString()
+                        + letter;
+            }
         };
     }
 
