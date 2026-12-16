@@ -168,6 +168,11 @@ public class Element {
         return this.localizedName(Locale.getDefault());
     }
 
+    // TODO: Write tests for this
+    public Isotope getIsotope(short neutronCount) {
+        return this.new Isotope(neutronCount);
+    }
+
     private Element(short number, String symbol, Group group, Period period,
                     String name) {
         this.num = number;
