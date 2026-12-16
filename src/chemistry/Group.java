@@ -53,6 +53,7 @@ public enum Group {
 
     public String nomenclatureOldIUPAC() {
         return switch (this.ordinal()) {
+            case 0 -> "_";
             case 1 -> "IA";
             case 2 -> "IIA";
             case 3 -> "IIIA";
