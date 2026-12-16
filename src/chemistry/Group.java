@@ -57,17 +57,7 @@ public enum Group {
             case 1 -> "IA";
             case 2 -> "IIA";
             case 3 -> "IIIA";
-            case 4 -> "IVA";
-            case 5 -> "VA";
-            case 6 -> "VIA";
-            case 7 -> "VIIA";
-            case 11 -> "IB";
-            case 12 -> "IIB";
-            case 13 -> "IIIB";
-            case 14 -> "IVB";
-            case 15 -> "VB";
-            case 16 -> "VIB";
-            case 17 -> "VIIB";
+            case 4 -> "PARTIAL REWIND TO FAILING";
             case 18 -> "0";
             default -> "VIII";
         };
