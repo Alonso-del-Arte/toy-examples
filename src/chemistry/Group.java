@@ -17,7 +17,7 @@ public enum Group {
 
     /**
      * Group 2 elements, the alkaline earth metals. Mendeleev nomenclature II,
-     * CAS and old IUPAC nomenclature IIA.
+     * CAS and old IUPAC nomenclature IIA. Sometimes called the beryllium group.
      */
     GROUP2,
 
