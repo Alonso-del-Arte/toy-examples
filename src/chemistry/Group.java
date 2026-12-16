@@ -21,7 +21,13 @@ public enum Group {
      */
     GROUP2,
 
-    GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
+    /**
+     * Group 3 elements, the scandium group. Mendeleev nomenclature III, CAS
+     * nomenclature IIIB, old IUPAC nomenclature IIIA.
+     */
+    GROUP3,
+
+    GROUP4, GROUP5, GROUP6, GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
