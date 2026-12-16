@@ -279,7 +279,18 @@ class GroupTest {
         assertEquals(expected, Group.GROUP10.nomenclatureOldIUPAC(), message);
     }
 
-    // TODO: nomenclatureOldIUPAC() tests for B groups
+    @Test
+    void testNomenclatureOldIUPACGroupsB() {
+        for (int i = 11; i < 18; i ++) {
+            Group instance = GROUPS[i];
+            RomanNumeralsNumber number = new RomanNumeralsNumber(i - 10);
+            String expected = number + "B";
+            String actual = instance.nomenclatureOldIUPAC();
+            String message = "Getting old IUPAC nomenclature for "
+                    + instance.name();
+            assertEquals(expected, actual, message);
+        }
+    }
 
     @Test
     void testNomenclatureOldIUPACGroup0() {
