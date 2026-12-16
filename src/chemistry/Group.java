@@ -60,6 +60,7 @@ public enum Group {
             case 5 -> "VA";
             case 6 -> "VIA";
             case 7 -> "VIIA";
+            case 11 -> "IB";
             default -> "VIII";
         };
     }
