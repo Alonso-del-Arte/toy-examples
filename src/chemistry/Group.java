@@ -27,7 +27,13 @@ public enum Group {
      */
     GROUP3,
 
-    GROUP4, GROUP5, GROUP6, GROUP7,
+    /**
+     * Group 4 elements. Mendeleev nomenclature IV, CAS nomenclature IVB, old
+     * IUPAC nomenclature IVA.
+     */
+    GROUP4,
+
+    GROUP5, GROUP6, GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
