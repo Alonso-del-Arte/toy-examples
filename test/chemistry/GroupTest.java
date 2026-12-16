@@ -314,4 +314,15 @@ class GroupTest {
         assertEquals(expected, actual, message);
     }
 
+    @Test
+    void testNomenclatureOldIUPACGroupVIII() {
+        String expected = "VIII";
+        String message = "Old IUPAC nomenclature for " + Group.GROUP8.name()
+                + ", " + Group.GROUP9.name() + " and " + Group.GROUP10.name()
+                + " should be " + expected;
+        assertEquals(expected, Group.GROUP8.nomenclatureOldIUPAC(), message);
+        assertEquals(expected, Group.GROUP9.nomenclatureOldIUPAC(), message);
+        assertEquals(expected, Group.GROUP10.nomenclatureOldIUPAC(), message);
+    }
+
 }
