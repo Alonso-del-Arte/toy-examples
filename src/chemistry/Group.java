@@ -45,7 +45,12 @@ public enum Group {
      */
     GROUP6,
 
+    /**
+     * Group 7 elements. Mendeleev nomenclature VII, CAS nomenclature VIIB, old
+     * IUPAC nomenclature VIIA.
+     */
     GROUP7,
+
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
