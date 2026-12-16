@@ -62,8 +62,8 @@ public enum Group {
             default -> {
                 char letter = (char) ('A' + ord / 10);
                 int ordAdjust = (letter == 'B') ? 10 : 0;
-                yield new RomanNumeralsNumber(ord - ordAdjust).toString()
-                        + letter;
+                int n = ord - ordAdjust;
+                yield new RomanNumeralsNumber(n).toString() + letter;
             }
         };
     }
