@@ -247,7 +247,26 @@ class ElementTest {
         }
     }
 
-    // TODO: Test getIsotope() rejects negative neutron counts
+    @Test
+    void testGetIsotopeRejectsNegativeNeutronCount() {
+        short num = (short) nextInt(Element.NUMBER_OF_KNOWN_ELEMENTS);
+        Element instance = Element.getInstance(num);
+        short invalidNeutrons = (short) (nextInt() | Short.MIN_VALUE);
+        String message = "Neutron count " + invalidNeutrons + " for "
+                + instance.name() + " atom should cause an exception";
+        Throwable t = assertThrows(IllegalArgumentException.class, () -> {
+            Element.Isotope badInstance = instance.getIsotope(invalidNeutrons);
+            System.out.println(message + ", not given "
+                    + badInstance.toString());
+        }, message);
+        String excMsg = t.getMessage();
+        assert excMsg != null : "Exception message should not be null";
+        assert !excMsg.isBlank() : "Exception message should not be blank";
+        String numStr = Short.toString(invalidNeutrons);
+        String msg = "Exception message should contain \"" + numStr + "\"";
+        assert excMsg.contains(numStr) : msg;
+        System.out.println("\"" + excMsg + "\"");
+    }
 
     // TODO: Test getIsotope() rejects excessive neutron counts
 
