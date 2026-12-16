@@ -11,7 +11,7 @@ public enum Group {
 
     /**
      * Group 1 elements: hydrogen and the alkali metals. Mendeleev nomenclature
-     * I, CAS and old IUPAC nomenclature IA.
+     * I, CAS and old IUPAC nomenclature IA. Sometimes called the lithium group.
      */
     GROUP1,
 
