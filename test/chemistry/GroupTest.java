@@ -1,9 +1,13 @@
 package chemistry;
 
+import numerics.RomanNumeralsNumber;
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class GroupTest {
+
+    private static final Group[] GROUPS = Group.values();
 
     @Test
     void testToStringTransitionGroup() {
@@ -251,7 +255,18 @@ class GroupTest {
         assertEquals(expected, actual, message);
     }
 
-    // TODO: nomenclatureOldIUPAC() tests for A groups
+    @Test
+    void testNomenclatureOldIUPACGroupsA() {
+        for (int i = 1; i < 8; i ++) {
+            Group instance = GROUPS[i];
+            RomanNumeralsNumber number = new RomanNumeralsNumber(i);
+            String expected = number + "A";
+            String actual = instance.nomenclatureOldIUPAC();
+            String message = "Getting old IUPAC nomenclature for "
+                    + instance.name();
+            assertEquals(expected, actual, message);
+        }
+    }
 
     @Test
     void testNomenclatureOldIUPACGroupVIII() {
