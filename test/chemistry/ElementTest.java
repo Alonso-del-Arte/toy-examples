@@ -238,7 +238,8 @@ class ElementTest {
             Element element = Element.getInstance(number);
             short neutrons = (short) (number + nextInt(4));
             Element.Isotope instance = element.getIsotope(neutrons);
-            String expected = shadow.atomSym() + "-" + neutrons;
+            int mass = number + neutrons;
+            String expected = shadow.atomSym() + "-" + mass;
             String actual = instance.toString();
             String message = "Hyphen notation for " + shadow.atomName
                     + " atom with " + neutrons + " neutrons";
