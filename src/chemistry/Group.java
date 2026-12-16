@@ -18,16 +18,14 @@ public enum Group {
     }
 
     public String nomenclatureMendeleev() {
-        return switch (this.ordinal()) {
+        int ord = this.ordinal();
+        return switch (ord) {
             case 0, 18 -> "_";
-            case 1, 11 -> "I";
-            case 2, 12 -> "II";
-            case 3, 13 -> "III";
-            case 4, 14 -> "IV";
-            case 5, 15 -> "V";
-            case 6, 16 -> "VI";
-            case 7, 17 -> "VII";
-            default -> "VIII";
+            case 8, 9, 10 -> "VIII";
+            default -> {
+                int n = this.ordinal() % 10;
+                yield new RomanNumeralsNumber(n).toString();
+            }
         };
     }
 
