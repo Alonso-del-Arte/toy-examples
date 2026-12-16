@@ -21,7 +21,7 @@ public enum Group {
         int ord = this.ordinal();
         return switch (ord) {
             case 0, 18 -> "_";
-            case 8, 9, 10 -> "VIII";
+            case 9, 10 -> "VIII";
             default -> {
                 int n = this.ordinal() % 10;
                 yield new RomanNumeralsNumber(n).toString();
