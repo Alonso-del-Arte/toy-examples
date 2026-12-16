@@ -4,7 +4,12 @@ import numerics.RomanNumeralsNumber;
 
 public enum Group {
 
-    INNER_TRANSITION, GROUP1, GROUP2, GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
+    /**
+     * The inner transition metals: lanthanides and actinides.
+     */
+    INNER_TRANSITION,
+
+    GROUP1, GROUP2, GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
