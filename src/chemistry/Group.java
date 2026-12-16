@@ -15,7 +15,13 @@ public enum Group {
      */
     GROUP1,
 
-    GROUP2, GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
+    /**
+     * Group 2 elements, the alkaline earth metals. Mendeleev nomenclature II,
+     * CAS and old IUPAC nomenclature IIA.
+     */
+    GROUP2,
+
+    GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
     GROUP8, GROUP9, GROUP10, GROUP11, GROUP12, GROUP13, GROUP14, GROUP15,
     GROUP16, GROUP17,
 
