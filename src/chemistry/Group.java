@@ -1,5 +1,7 @@
 package chemistry;
 
+import numerics.RomanNumeralsNumber;
+
 public enum Group {
 
     INNER_TRANSITION, GROUP1, GROUP2, GROUP3, GROUP4, GROUP5, GROUP6, GROUP7,
@@ -52,14 +54,12 @@ public enum Group {
     }
 
     public String nomenclatureOldIUPAC() {
-        return switch (this.ordinal()) {
+        int ord = this.ordinal();
+        return switch (ord) {
             case 0 -> "_";
-            case 1 -> "IA";
-            case 2 -> "IIA";
-            case 3 -> "IIIA";
-            case 4 -> "PARTIAL REWIND TO FAILING";
+            case 8, 9, 10 -> "VIII";
             case 18 -> "0";
-            default -> "VIII";
+            default -> new RomanNumeralsNumber(ord) + "A";
         };
     }
 
