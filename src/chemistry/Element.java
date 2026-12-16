@@ -184,6 +184,8 @@ public class Element {
 
     public class Isotope {
 
+        private final short numberOfNeutrons;
+
         // TODO: Write tests for this
         public short massNumber() {
             return -1;
@@ -204,8 +206,14 @@ public class Element {
             return "IMPLEMENTED NOT YET, SORRY";
         }
 
+        @Override
+        public String toString() {
+            int mass = Element.this.num + this.numberOfNeutrons;
+            return Element.this.sym + "-" + mass;
+        }
+
         private Isotope(short neutronCount) {
-            //
+            this.numberOfNeutrons = neutronCount;
         }
 
     }
