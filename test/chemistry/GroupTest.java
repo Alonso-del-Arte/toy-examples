@@ -334,4 +334,13 @@ class GroupTest {
         assertEquals(expected, actual, message);
     }
 
+    @Test
+    void testNomenclatureOldIUPACGroupIIB() {
+        String expected = "IIB";
+        String actual = Group.GROUP12.nomenclatureOldIUPAC();
+        String message = "Getting old IUPAC nomenclature for "
+                + Group.GROUP12.name();
+        assertEquals(expected, actual, message);
+    }
+
 }
