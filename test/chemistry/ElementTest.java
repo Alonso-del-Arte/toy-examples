@@ -248,6 +248,21 @@ class ElementTest {
     }
 
     @Test
+    void testIsotopeNeutronTotal() {
+        for (ElementShadow shadow : SHADOWS) {
+            short number = shadow.atomNum;
+            Element element = Element.getInstance(number);
+            short expected = (short) (number + nextInt(4));
+            Element.Isotope instance = element.getIsotope(expected);
+            int actual = instance.neutronTotal();
+            int mass = number + expected;
+            String message = "Neutron total for " + shadow.atomSym + "-" + mass
+                    + " atom";
+            assertEquals(expected, actual, message);
+        }
+    }
+
+    @Test
     void testGetIsotopeRejectsNegativeNeutronCount() {
         short num = (short) nextInt(Element.NUMBER_OF_KNOWN_ELEMENTS);
         Element instance = Element.getInstance(num);
