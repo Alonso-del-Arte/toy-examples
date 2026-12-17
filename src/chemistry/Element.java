@@ -195,9 +195,8 @@ public class Element {
             return -1;
         }
 
-        // TODO: Write tests for this
         public short neutronTotal() {
-            return -2;
+            return this.numberOfNeutrons;
         }
 
         // TODO: Write tests for this
