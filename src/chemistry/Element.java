@@ -199,9 +199,8 @@ public class Element {
 
         private final short numberOfNeutrons;
 
-        // TODO: Write tests for this
         public short massNumber() {
-            return -1;
+            return (short) (this.numberOfNeutrons + Element.this.num);
         }
 
         public short neutronCount() {
