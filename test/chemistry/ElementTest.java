@@ -248,15 +248,15 @@ class ElementTest {
     }
 
     @Test
-    void testIsotopeNeutronTotal() {
+    void testIsotopeNeutronCount() {
         for (ElementShadow shadow : SHADOWS) {
             short number = shadow.atomNum;
             Element element = Element.getInstance(number);
             short expected = (short) (number + nextInt(4));
             Element.Isotope instance = element.getIsotope(expected);
-            int actual = instance.neutronTotal();
+            int actual = instance.neutronCount();
             int mass = number + expected;
-            String message = "Neutron total for " + shadow.atomSym + "-" + mass
+            String message = "Neutron count for " + shadow.atomSym + "-" + mass
                     + " atom";
             assertEquals(expected, actual, message);
         }

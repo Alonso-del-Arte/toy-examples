@@ -204,7 +204,7 @@ public class Element {
             return -1;
         }
 
-        public short neutronTotal() {
+        public short neutronCount() {
             return this.numberOfNeutrons;
         }
 
@@ -224,8 +224,8 @@ public class Element {
             return Element.this.sym + "-" + mass;
         }
 
-        private Isotope(short neutronCount) {
-            this.numberOfNeutrons = neutronCount;
+        private Isotope(short neutrons) {
+            this.numberOfNeutrons = neutrons;
         }
 
     }
