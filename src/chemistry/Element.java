@@ -168,12 +168,21 @@ public class Element {
         return this.localizedName(Locale.getDefault());
     }
 
-    // TODO: Write tests for this
+    /**
+     * Constructs an object to represent an isotope of this element. For the
+     * example, suppose this element is iron.
+     * @param neutronCount The number of neutrons. For example, 30.
+     * @return An {@code Isotope} instance. In the example, this would be Fe-56
+     * (26 protons, 30 neutrons).
+     * @throws IllegalArgumentException If {@code neutronCount} is negative.
+     */
     public Isotope getIsotope(short neutronCount) {
         if (neutronCount < 0) {
             String excMsg = "Neutron count " + neutronCount + " is not valid";
             throw new IllegalArgumentException(excMsg);
         }
+        // TODO: Write validation for too low neutron count
+        // TODO: Write validation for too high neutron count
         return this.new Isotope(neutronCount);
     }
 
