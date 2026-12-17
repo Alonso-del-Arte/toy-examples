@@ -263,6 +263,22 @@ class ElementTest {
     }
 
     @Test
+    void testIsotopeMassNumber() {
+        for (ElementShadow shadow : SHADOWS) {
+            short number = shadow.atomNum;
+            Element element = Element.getInstance(number);
+            short neutronCount = (short) (number + nextInt(4));
+            Element.Isotope instance = element.getIsotope(neutronCount);
+            int expected = number + neutronCount;
+            int actual = instance.massNumber();
+            String message = "Mass number for " + shadow.atomName
+                    + " atom with " + neutronCount + " neutrons, " + number
+                    + " protons";
+            assertEquals(expected, actual, message);
+        }
+    }
+
+    @Test
     void testGetIsotopeRejectsNegativeNeutronCount() {
         short num = (short) nextInt(Element.NUMBER_OF_KNOWN_ELEMENTS);
         Element instance = Element.getInstance(num);
