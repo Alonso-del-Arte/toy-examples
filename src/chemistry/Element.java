@@ -197,10 +197,10 @@ public class Element {
 
     public class Isotope {
 
-        private final short numberOfNeutrons;
+        private final short numberOfNeutrons, mass;
 
         public short massNumber() {
-            return (short) (this.numberOfNeutrons + Element.this.num);
+            return this.mass;
         }
 
         public short neutronCount() {
@@ -219,12 +219,12 @@ public class Element {
 
         @Override
         public String toString() {
-            int mass = Element.this.num + this.numberOfNeutrons;
-            return Element.this.sym + "-" + mass;
+            return Element.this.sym + "-" + this.mass;
         }
 
         private Isotope(short neutrons) {
             this.numberOfNeutrons = neutrons;
+            this.mass = (short) (Element.this.num + this.numberOfNeutrons);
         }
 
     }
