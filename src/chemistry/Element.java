@@ -1,5 +1,7 @@
 package chemistry;
 
+import arithmetic.Range;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
@@ -166,6 +168,11 @@ public class Element {
      */
     public String localizedName() {
         return this.localizedName(Locale.getDefault());
+    }
+
+    // TODO: Write tests for this
+    public Range isotopeCountRange() {
+        return new Range(-1, 32768);
     }
 
     /**
