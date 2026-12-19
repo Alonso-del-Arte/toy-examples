@@ -171,7 +171,7 @@ public class Element {
     }
 
     // TODO: Write tests for this
-    public short istoopeNeutronMinimum() {
+    public short isotopeNeutronMinimum() {
         return Short.MAX_VALUE;
     }
 
