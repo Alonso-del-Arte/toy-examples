@@ -171,6 +171,16 @@ public class Element {
     }
 
     // TODO: Write tests for this
+    public short istoopeNeutronMinimum() {
+        return Short.MAX_VALUE;
+    }
+
+    // TODO: Write tests for this
+    public short isotopeNeutronMaximum() {
+        return Short.MIN_VALUE;
+    }
+
+    // TODO: Write tests for this
     public Range isotopeCountRange() {
         return new Range(-1, 32768);
     }
