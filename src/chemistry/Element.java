@@ -94,7 +94,7 @@ public class Element {
 
     // TODO: Write tests for this
     public static Element getInstance(String symbol) {
-        return new Element((short) 0, symbol, Group.GROUP1, Period.PERIOD1,
+        return new Element((short) 118, symbol, Group.GROUP1, Period.PERIOD1,
                 "VALID NOT");
     }
 
