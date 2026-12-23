@@ -19,20 +19,11 @@
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_fr.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_it.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_zh.properties" />
-      <base-name>ChemicalElements</base-name>
-    </custom-resource-bundle>
-    <custom-resource-bundle>
-      <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_ar.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_de.properties" />
-      <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_en.properties" />
-      <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_en_US.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_es.properties" />
-      <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_fr.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_he.properties" />
-      <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_it.properties" />
       <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_ja.properties" />
-      <file value="file://$PROJECT_DIR$/src/i18n/ChemicalElements_zh.properties" />
       <base-name>ChemicalElements</base-name>
     </custom-resource-bundle>
   </component>
