@@ -72,6 +72,14 @@ public class Element {
         } catch (IOException ioe) {
             throw new RuntimeException(ioe);
         }
+        Element placeholder = new Element((short) 300, "Inv", Group.GROUP1,
+                Period.PERIOD1, "invalid");
+        String[] tempNames = {"Unn", "Unu", "Unb", "Unt", "Unq", "Unp", "Unh",
+                "Uns", "Uno", "Une", "Uun", "Uuu", "Uub", "Uut", "Uuq", "Uup",
+                "Uuh", "Uus", "Uuo"};
+        for (String key : tempNames) {
+            ELEMENTS_BY_SYMBOL.put(key, placeholder);
+        }
     }
 
     /**
