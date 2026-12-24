@@ -231,6 +231,20 @@ class ElementTest {
         System.out.println("Restored default locale " + initialLocaleName);
     }
 
+    private static void assertFieldsEqual(Element instance,
+                                          ElementShadow shadow) {
+        String msg = "Checking fields of " + shadow.atomName;
+        assertEquals(shadow.atomNum, instance.atomicNumber());
+        assertEquals(shadow.atomSym, instance.atomicSymbol());
+        assertEquals(shadow.grp, instance.group());
+        assertEquals(shadow.prd, instance.period());
+        assertEquals(shadow.atomName, instance.name());
+    }
+
+    // TODO: Test getInstance() by atomic symbol
+
+    // TODO: Test getInstance() by provisional atomic symbol (e.g., Uuo)
+
     @Test
     void testIsotopeToString() {
         for (ElementShadow shadow : SHADOWS) {
