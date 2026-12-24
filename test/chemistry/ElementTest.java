@@ -241,7 +241,14 @@ class ElementTest {
         assertEquals(shadow.atomName, instance.name(), msg);
     }
 
-    // TODO: Test getInstance() by atomic symbol
+    @Test
+    void testGetInstanceByAtomicSymbol() {
+        for (ElementShadow shadow : SHADOWS) {
+            String symbol = shadow.atomSym();
+            Element instance = Element.getInstance(symbol);
+            assertFieldsEqual(instance, shadow);
+        }
+    }
 
     // TODO: Test getInstance() by provisional atomic symbol (e.g., Uuo)
 
