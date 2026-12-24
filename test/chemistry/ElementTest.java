@@ -234,11 +234,11 @@ class ElementTest {
     private static void assertFieldsEqual(Element instance,
                                           ElementShadow shadow) {
         String msg = "Checking fields of " + shadow.atomName;
-        assertEquals(shadow.atomNum, instance.atomicNumber());
-        assertEquals(shadow.atomSym, instance.atomicSymbol());
-        assertEquals(shadow.grp, instance.group());
-        assertEquals(shadow.prd, instance.period());
-        assertEquals(shadow.atomName, instance.name());
+        assertEquals(shadow.atomNum, instance.atomicNumber(), msg);
+        assertEquals(shadow.atomSym, instance.atomicSymbol(), msg);
+        assertEquals(shadow.grp, instance.group(), msg);
+        assertEquals(shadow.prd, instance.period(), msg);
+        assertEquals(shadow.atomName, instance.name(), msg);
     }
 
     // TODO: Test getInstance() by atomic symbol
