@@ -65,6 +65,7 @@ public class Element {
                 String name = values[4];
                 Element element = new Element(num, sym, group, period, name);
                 ELEMENTS_BY_NUMBER.put(num, element);
+                ELEMENTS_BY_SYMBOL.put(sym, element);
             }
             scanner.close();
             source.close();
@@ -94,6 +95,9 @@ public class Element {
 
     // TODO: Write tests for this
     public static Element getInstance(String symbol) {
+        if (ELEMENTS_BY_SYMBOL.containsKey(symbol)) {
+            return ELEMENTS_BY_SYMBOL.get(symbol);
+        }
         return new Element((short) 118, symbol, Group.GROUP1, Period.PERIOD1,
                 "VALID NOT");
     }
